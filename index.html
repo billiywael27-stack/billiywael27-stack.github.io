@@ -1,0 +1,171 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Surprise 💗</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg,#ffe0ec,#f7b8d0,#fff0f5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #8c3155;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+.card {
+  background: #fff9fc;
+  width: 90%;
+  max-width: 420px;
+  padding: 30px 22px;
+  border-radius: 25px;
+  box-shadow: 0 10px 35px #b45c8050;
+  margin: 25px auto;
+}
+
+.teddy { font-size: 75px; }
+
+h1 { color: #d34d83; }
+
+input {
+  width: 90%;
+  padding: 13px;
+  border: 2px solid #f2a9c5;
+  border-radius: 12px;
+  font-size: 16px;
+  text-align: center;
+  margin: 12px;
+}
+
+button {
+  background: #e96b9c;
+  color: white;
+  border: none;
+  border-radius: 15px;
+  padding: 13px 25px;
+  font-size: 17px;
+  cursor: pointer;
+  margin: 10px;
+}
+
+button:hover { background: #cf4e82; }
+
+#letter { display: none; }
+
+.message {
+  line-height: 2.1;
+  font-size: 17px;
+  white-space: pre-line;
+}
+
+.heart {
+  position: fixed;
+  bottom: -30px;
+  animation: float 5s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes float {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+#envelope {
+  font-size: 90px;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="login">
+  <div class="teddy">🧸</div>
+  <h1>رسالة سرية 💗</h1>
+  <p>في مفاجأة صغيرة مستنياك!</p>
+  <p>تلميح كلمة السر: يوم مميز بالنسبة لنا 🎀</p>
+
+  <input id="password" type="password"
+  placeholder="اكتب كلمة السر">
+
+  <br>
+  <button onclick="checkPassword()">افتح المفاجأة 💌</button>
+  <p id="error"></p>
+</div>
+
+<div class="card" id="envelopePage" style="display:none">
+  <div id="envelope" onclick="openLetter()">💌</div>
+  <h1>رسالة ليك</h1>
+  <p>اضغط على الظرف وافتح مفاجأتك ❤️</p>
+</div>
+
+<div class="card" id="letter">
+  <div class="teddy">💗</div>
+  <h1>إلى أغلى الناس</h1>
+  <h2 id="personName">حبيب أيامي</h2>
+
+  <div class="message">
+في حاجات جميلة في الدنيا بتخلّي أيامنا أحلى،
+ووجود الناس الغالية في حياتنا من أجملها.
+
+حبيت أعملك المفاجأة الصغيرة دي،
+علشان أقولك إنك شخص مميز،
+وإن وجودك له مكانة جميلة عندي.
+
+أتمنى أيامك كلها تكون مليانة فرحة
+وسعادة ونجاح.
+
+كل يوم وأنت بخير 💗
+
+  </div>
+
+  <h1>💗 🌷 💗</h1>
+  <p>مع أطيب الأمنيات ❤️</p>
+</div>
+
+<script>
+const SECRET = "1234";
+
+function checkPassword() {
+  let pass = document.getElementById("password").value;
+
+  if (pass === SECRET) {
+    document.getElementById("login").style.display = "none";
+    document.getElementById("envelopePage").style.display = "block";
+  } else {
+    document.getElementById("error").innerText =
+    "كلمة السر مش صحيحة، حاول تاني 💗";
+  }
+}
+
+function openLetter() {
+  document.getElementById("envelopePage").style.display = "none";
+  document.getElementById("letter").style.display = "block";
+}
+
+function createHeart() {
+  let heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerText = "💗";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (15 + Math.random() * 20) + "px";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 5000);
+}
+
+setInterval(createHeart, 500);
+</script>
+
+</body>
+</html>
